@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto – BIEYLI MOTORS</title>
+  <link rel="stylesheet" href="autos.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo-icon">🌸</div>
+    <div class="header-texto">
+      <h1 class="nombre-empresa">BIEYLI MOTORS</h1>
+      <p class="slogan">Sport cars that feel like a dream</p>
+    </div>
+  </header>
+  <nav class="navbar">
+    <a href="deportivos.html" class="nav-item">🏎️ Deportivos</a>
+    <a href="superdeportivos.html" class="nav-item">🚀 Superdeportivos</a>
+    <a href="clasicos.html" class="nav-item">✨ Clásicos</a>
+    <a href="electricos-sport.html" class="nav-item">⚡ Sport Eléctricos</a>
+    <a href="formulario.html" class="nav-item activo">💌 Contacto</a>
+  </nav>
+
+  <a href="index.html" class="btn-volver">← Menú principal</a>
+  <section class="form-section">
+    <h2>Hablemos 🌸</h2>
+    <p class="form-subtitle">Cuéntanos qué estás buscando y te ayudamos a encontrarlo</p>
+    <div class="formulario">
+      <div class="campo-grupo">
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" placeholder="¿Cómo te llamas?" />
+      </div>
+      <div class="campo-grupo">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Tu número de contacto" />
+      </div>
+      <div class="campo-grupo full-width">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" placeholder="tu@correo.com" />
+      </div>
+      <div class="campo-grupo full-width">
+        <label for="auto">Auto de interés</label>
+        <input type="text" id="auto" placeholder="¿Qué modelo te llamó la atención?" />
+      </div>
+      <div class="campo-grupo full-width">
+        <label for="operacion">¿Qué deseas hacer?</label>
+        <select id="operacion">
+          <option value="">Selecciona una opción</option>
+          <option value="comprar">Quiero adquirir un vehículo</option>
+          <option value="vender">Deseo vender mi auto</option>
+          <option value="cotizar">Solo quiero una cotización</option>
+          <option value="test">Me gustaría agendar un test drive</option>
+        </select>
+      </div>
+      <div class="campo-grupo full-width">
+        <label for="mensaje">Tu mensaje</label>
+        <textarea id="mensaje" placeholder="Cuéntanos lo que quieras saber, estamos aquí para ti ✨" rows="4"></textarea>
+      </div>
+      <button class="full-width" onclick="enviarFormulario()">Enviar mensaje 💌</button>
+      <p id="confirmacion" class="confirmacion"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="icon-footer">🌸</span>
+    <p>BIEYLI MOTORS</p>
+  </footer>
+
+  <script>
+    function enviarFormulario() {
+      var nombre    = document.getElementById('nombre').value.trim();
+      var correo    = document.getElementById('correo').value.trim();
+      var operacion = document.getElementById('operacion').value;
+      var mensaje   = document.getElementById('confirmacion');
+
+      if (!nombre || !correo || !operacion) {
+        mensaje.style.color = '#9B84CC';
+        mensaje.textContent = '💜 Por favor completa tu nombre, correo y tipo de consulta.';
+        return;
+      }
+
+      mensaje.style.color = '#6B5E94';
+      mensaje.textContent = '¡Gracias, ' + nombre + '! Te escribiremos muy pronto 🌸';
+
+      document.getElementById('nombre').value    = '';
+      document.getElementById('correo').value    = '';
+      document.getElementById('telefono').value  = '';
+      document.getElementById('auto').value      = '';
+      document.getElementById('operacion').value = '';
+      document.getElementById('mensaje').value   = '';
+    }
+  </script>
+</body>
+</html>
